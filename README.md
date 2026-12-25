@@ -9,12 +9,21 @@ The platform provides a complete hotel reservation experience with dedicated das
 | Resource | Link |
 | :--- | :--- |
 | **GitHub Repository** | [StayEase – GitHub](https://github.com/anjalisune02/StayEase) |
-| **Live Frontend** | [Add Vercel Deployment URL] |
-| **Backend API** | [Add Render Deployment URL] |
+| **Live Frontend** | [StayEase Website](https://stay-ease-six-sooty.vercel.app) |
+| **Backend API** | [Render API](https://stayease-backend-pwwx.onrender.com) |
+| **API Health Check** | [Health Status](https://stayease-backend-pwwx.onrender.com/api/health) |
 
 ## Screenshots
 
 The following screenshots were captured from the StayEase React frontend at 1440×900 resolution using demo/mock API data through in-browser mocked `/api/*` responses. They demonstrate the frontend interface and user flows rather than a live production backend. The checkout screenshot displays the built-in mock/sandbox payment interface and does not represent a real payment transaction.
+
+The live application is deployed using:
+
+- **Frontend:** Vercel
+- **Backend API:** Render
+- **Database:** Neon PostgreSQL
+
+The live deployment uses a separately seeded demo database.
 
 ### Discovery, Search & Room Selection
 
@@ -97,6 +106,7 @@ The application supports Razorpay test-mode integration and a built-in mock paym
 Three application roles are supported:
 
 **Customer**
+
 - Search and discover hotels.
 - Save hotels to wishlists.
 - Create and cancel bookings.
@@ -104,12 +114,14 @@ Three application roles are supported:
 - Manage profiles and notifications.
 
 **Hotel Owner**
+
 - Manage owned hotel properties.
 - Create and manage room categories.
 - View booking information and analytics.
 - Reply to reviews on owned properties.
 
 **Administrator**
+
 - View platform analytics.
 - Approve or reject hotel listings.
 - Suspend or activate user accounts.
@@ -144,7 +156,7 @@ Three application roles are supported:
 
 | Category | Technologies |
 | :--- | :--- |
-| Runtime | Node.js v24.14.0 (tested) |
+| Runtime | Node.js 22.x |
 | Framework | Express 4.x |
 | Language | TypeScript 5.7.x |
 | ORM | Prisma 5.22.0 |
@@ -307,8 +319,8 @@ erDiagram
 
 Make sure the following software is installed:
 
-- **Node.js:** Version 18 or higher (tested on v24.14.0).
-- **npm:** Version 9 or higher (tested on v11.9.0).
+- **Node.js:** Version 22.x.
+- **npm:** Version 9 or higher.
 - **PostgreSQL:** Local installation on port 5432 or Docker.
 - **Docker:** Required only if using the Docker Compose setup.
 - **Google Chrome:** Required for Playwright E2E tests.
@@ -439,6 +451,20 @@ The demo seed requires explicit acknowledgement and rejects the `stayease_db` an
 
 To access demo content, run the backend with `DATABASE_URL` pointing to `stayease_demo`.
 
+### Live Demo Database
+
+The deployed application uses an isolated PostgreSQL demo database hosted on Neon.
+
+**Seeded Demo Data:**
+
+- 15 Hotels
+- 60 Rooms
+- 5 Customers
+- 1 Hotel Owner
+- 8 Bookings
+
+The demo database is separate from the development and test databases.
+
 ### 8. Start Development Servers
 
 Start the backend and frontend in two separate terminals from the repository root.
@@ -467,7 +493,9 @@ Vite proxies `/api/*` requests to `http://127.0.0.1:5000`, matching the backend 
 
 ## Fictional Demo Accounts
 
-The following accounts are available only in the isolated `stayease_demo` database after running the guarded demo seed.
+These fictional accounts are available in the live demo environment after the demo database has been seeded.
+
+Demo credentials are publicly documented for evaluation purposes only. Do not use these accounts for personal or real transactions.
 
 All accounts share the publicly known demo password:
 

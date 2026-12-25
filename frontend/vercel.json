@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://stayease-backend-pwwx.onrender.com/api/:path*"
+    }
+  ]
+}
